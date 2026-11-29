@@ -1,47 +1,32 @@
 class Solution {
 
-    // DFS function to visit all cities
-    // connected to the current city
-    private void dfs(int city, int[][] isConnected, boolean[] visited) {
-
-        // Mark current city as visited
-        visited[city] = true;
-
-        // Check all possible neighboring cities
-        for (int neighbor = 0; neighbor < isConnected.length; neighbor++) {
-
-            // If there is a connection and neighbor is not visited
-            if (isConnected[city][neighbor] == 1 && !visited[neighbor]) {
-
-                // Visit that neighbor
-                dfs(neighbor, isConnected, visited);
-            }
-        }
-    }
-
     public int findCircleNum(int[][] isConnected) {
+        int n = isConnected.length; // Total number of cities (0 to n - 1)
+        boolean[] visited = new boolean[n]; // Tracks cities already grouped into a province
+        int provinces = 0; // Counts total connected components (provinces)
 
-        int n = isConnected.length;
-
-        // Tracks whether a city is already explored
-        boolean[] visited = new boolean[n];
-
-        int provinces = 0;
-
-        // Try starting DFS from every city
+        // Iterate through every city as a potential starting point of a province
         for (int city = 0; city < n; city++) {
-
-            // New unvisited city means
-            // a new province is discovered
+            // If this city hasn't been visited yet, it starts a new province
             if (!visited[city]) {
-
                 provinces++;
-
-                // Visit the entire connected component
-                dfs(city, isConnected, visited);
+                // Mark all cities directly or indirectly reachable from this city
+                dfs(isConnected, visited, city);
             }
         }
 
         return provinces;
+    }
+
+    private void dfs(int[][] isConnected, boolean[] visited, int currentCity) {
+        visited[currentCity] = true; // Mark the current city as visited
+
+        // Check all other cities to find direct connections
+        for (int neighbor = 0; neighbor < isConnected.length; neighbor++) {
+            // A direct connection exists when isConnected[currentCity][neighbor] == 1
+            if (isConnected[currentCity][neighbor] == 1 && !visited[neighbor]) {
+                dfs(isConnected, visited, neighbor);
+            }
+        }
     }
 }
