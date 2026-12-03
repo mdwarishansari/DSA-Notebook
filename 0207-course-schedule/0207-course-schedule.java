@@ -1,90 +1,61 @@
-import java.util.*;
+import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Queue;
 
 class Solution {
-
     public boolean canFinish(int numCourses, int[][] prerequisites) {
-
-        // graph[i] contains all courses that depend on course i.
-        List<List<Integer>> graph = new ArrayList<>();
-
-        // Create an empty list for every course.
+        // 1. Build the graph using Adjacency List
+        // adj.get(i) will contain a list of courses that depend on course i
+        List<List<Integer>> adj = new ArrayList<>();
         for (int i = 0; i < numCourses; i++) {
-            graph.add(new ArrayList<>());
+            adj.add(new ArrayList<>());
         }
 
-        // Build the directed graph.
-        for (int[] pair : prerequisites) {
+        // 2. Create an array to track in-degrees (number of prerequisites)
+        int[] inDegree = new int[numCourses];
 
-            // pair[0] = course we want to take.
-            int course = pair[0];
+        // Populate the graph and calculate in-degrees
+        // Pair [a, b] means you must take b before a: b -> a
+        for (int[] pre : prerequisites) {
+            int course = pre[0];
+            int prerequisite = pre[1];
 
-            // pair[1] = prerequisite course.
-            int prerequisite = pair[1];
-
-            // prerequisite -> course
-            graph.get(prerequisite).add(course);
+            // Add edge: prerequisite -> course
+            adj.get(prerequisite).add(course);
+            
+            // Course 'a' gains one more prerequisite
+            inDegree[course]++;
         }
 
-        /*
-         * visited[i] represents the state of course i:
-         *
-         * 0 = not visited
-         * 1 = currently being visited
-         * 2 = completely visited
-         */
-        int[] visited = new int[numCourses];
-
-        // Start DFS from every course.
-        for (int course = 0; course < numCourses; course++) {
-
-            // If DFS finds a cycle, we cannot finish all courses.
-            if (hasCycle(course, graph, visited)) {
-                return false;
+        // 3. Initialize Queue with all courses having 0 prerequisites
+        Queue<Integer> queue = new LinkedList<>();
+        for (int i = 0; i < numCourses; i++) {
+            if (inDegree[i] == 0) {
+                queue.offer(i);
             }
         }
 
-        // No cycle was found, so all courses can be completed.
-        return true;
-    }
+        // 4. Perform BFS (Topological Sort)
+        int coursesCompleted = 0;
 
-    /*
-     * Returns true if a cycle exists starting from currentCourse.
-     */
-    private boolean hasCycle(
-            int currentCourse,
-            List<List<Integer>> graph,
-            int[] visited) {
+        while (!queue.isEmpty()) {
+            int current = queue.poll();
+            coursesCompleted++;
 
-        // State 1 means this course is already
-        // in our current DFS path.
-        //
-        // Reaching it again means we found a cycle.
-        if (visited[currentCourse] == 1) {
-            return true;
-        }
+            // Iterate through all courses that depended on 'current'
+            for (int neighbor : adj.get(current)) {
+                // "Take" the current course, so remove it as a dependency for the neighbor
+                inDegree[neighbor]--;
 
-        // State 2 means this course was already completely
-        // explored earlier and no cycle was found from it.
-        if (visited[currentCourse] == 2) {
-            return false;
-        }
-
-        // Mark this course as currently being explored.
-        visited[currentCourse] = 1;
-
-        // Explore every course that depends on currentCourse.
-        for (int nextCourse : graph.get(currentCourse)) {
-
-            // Recursively explore the next course.
-            if (hasCycle(nextCourse, graph, visited)) {
-                return true;
+                // If the neighbor now has 0 prerequisites, it's ready to be taken
+                if (inDegree[neighbor] == 0) {
+                    queue.offer(neighbor);
+                }
             }
         }
 
-        // We have completely explored this course
-        // and none of its paths contained a cycle.
-        visited[currentCourse] = 2;
-
-        return false;
+        // 5. If we completed all courses, there is no cycle
+        return coursesCompleted == numCourses;
     }
 }
