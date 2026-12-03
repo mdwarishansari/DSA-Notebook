@@ -1,116 +1,66 @@
-import java.util.*;
+import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Queue;
 
 class Solution {
-
     public int[] findOrder(int numCourses, int[][] prerequisites) {
-
-        // graph[i] contains all courses that depend on course i.
-        List<List<Integer>> graph = new ArrayList<>();
-
-        // Create an empty adjacency list for every course.
+        // 1. Build the Adjacency List
+        // adj.get(i) contains a list of courses that depend on course i
+        List<List<Integer>> adj = new ArrayList<>();
         for (int i = 0; i < numCourses; i++) {
-            graph.add(new ArrayList<>());
+            adj.add(new ArrayList<>());
         }
 
-        // Build the directed graph.
-        for (int[] pair : prerequisites) {
+        // 2. Track in-degrees (number of prerequisites for each course)
+        int[] inDegree = new int[numCourses];
 
-            // pair[0] = course we want to take.
-            int course = pair[0];
-
-            // pair[1] = prerequisite course.
-            int prerequisite = pair[1];
-
-            // Create dependency:
-            // prerequisite -> course
-            graph.get(prerequisite).add(course);
+        // Populate graph and in-degrees
+        // Pair [a, b] means b -> a (must take b before a)
+        for (int[] pre : prerequisites) {
+            int course = pre[0];
+            int prerequisite = pre[1];
+            
+            adj.get(prerequisite).add(course);
+            inDegree[course]++;
         }
 
-        /*
-         * visited[i] represents the state of course i:
-         *
-         * 0 = not visited
-         * 1 = currently being visited
-         * 2 = completely visited
-         */
-        int[] visited = new int[numCourses];
-
-        // Stores the courses in DFS finishing order.
-        List<Integer> result = new ArrayList<>();
-
-        // Run DFS from every course.
-        for (int course = 0; course < numCourses; course++) {
-
-            // If a cycle is found, no valid ordering exists.
-            if (hasCycle(course, graph, visited, result)) {
-                return new int[0];
+        // 3. Initialize Queue with courses that have no prerequisites
+        Queue<Integer> queue = new LinkedList<>();
+        for (int i = 0; i < numCourses; i++) {
+            if (inDegree[i] == 0) {
+                queue.offer(i);
             }
         }
 
-        // DFS gives the ordering in reverse.
-        Collections.reverse(result);
+        // 4. Perform BFS (Topological Sort)
+        int[] order = new int[numCourses];
+        int index = 0; // Pointer for the order array
 
-        // Convert ArrayList<Integer> to int[].
-        int[] answer = new int[numCourses];
+        while (!queue.isEmpty()) {
+            int current = queue.poll();
+            
+            // Add the current course to the result order
+            order[index++] = current;
 
-        for (int i = 0; i < numCourses; i++) {
-            answer[i] = result.get(i);
-        }
-
-        return answer;
-    }
-
-    /*
-     * Performs DFS and returns true if a cycle is found.
-     */
-    private boolean hasCycle(
-            int currentCourse,
-            List<List<Integer>> graph,
-            int[] visited,
-            List<Integer> result) {
-
-        // State 1 means this course is already in
-        // the current DFS path.
-        //
-        // Reaching it again means there is a cycle.
-        if (visited[currentCourse] == 1) {
-            return true;
-        }
-
-        // State 2 means this course has already been
-        // completely explored and no cycle was found.
-        if (visited[currentCourse] == 2) {
-            return false;
-        }
-
-        // Mark the course as currently being explored.
-        visited[currentCourse] = 1;
-
-        // Explore every course that depends on currentCourse.
-        for (int nextCourse : graph.get(currentCourse)) {
-
-            // If a cycle exists in any neighboring path,
-            // immediately return true.
-            if (hasCycle(nextCourse, graph, visited, result)) {
-                return true;
+            // Process all courses that depend on the current course
+            for (int neighbor : adj.get(current)) {
+                inDegree[neighbor]--; // Remove current as a dependency
+                
+                // If no more prerequisites, it's ready to be taken
+                if (inDegree[neighbor] == 0) {
+                    queue.offer(neighbor);
+                }
             }
         }
 
-        /*
-         * All dependent courses have been completely explored.
-         *
-         * Mark this course as completely visited.
-         */
-        visited[currentCourse] = 2;
-
-        /*
-         * Add the course AFTER exploring its neighbors.
-         *
-         * This creates reverse topological order.
-         * We reverse the list later.
-         */
-        result.add(currentCourse);
-
-        return false;
+        // 5. Check for cycles
+        // If we processed all courses, return the order.
+        // If index != numCourses, there was a cycle, so return empty array.
+        if (index == numCourses) {
+            return order;
+        } else {
+            return new int[0];
+        }
     }
 }
