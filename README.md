@@ -107,6 +107,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [1932-merge-bsts-to-create-single-bst](https://github.com/mdwarishansari/DSA-Notebook/tree/master/1932-merge-bsts-to-create-single-bst) |
 | [2073-time-needed-to-buy-tickets](https://github.com/mdwarishansari/DSA-Notebook/tree/master/2073-time-needed-to-buy-tickets) |
 | [2089-find-target-indices-after-sorting-array](https://github.com/mdwarishansari/DSA-Notebook/tree/master/2089-find-target-indices-after-sorting-array) |
+| [2115-find-all-possible-recipes-from-given-supplies](https://github.com/mdwarishansari/DSA-Notebook/tree/master/2115-find-all-possible-recipes-from-given-supplies) |
 | [2461-maximum-sum-of-distinct-subarrays-with-length-k](https://github.com/mdwarishansari/DSA-Notebook/tree/master/2461-maximum-sum-of-distinct-subarrays-with-length-k) |
 | [2747-count-zero-request-servers](https://github.com/mdwarishansari/DSA-Notebook/tree/master/2747-count-zero-request-servers) |
 | [2897-apply-operations-on-array-to-maximize-sum-of-squares](https://github.com/mdwarishansari/DSA-Notebook/tree/master/2897-apply-operations-on-array-to-maximize-sum-of-squares) |
@@ -172,6 +173,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [1520-maximum-number-of-non-overlapping-substrings](https://github.com/mdwarishansari/DSA-Notebook/tree/master/1520-maximum-number-of-non-overlapping-substrings) |
 | [1658-minimum-operations-to-reduce-x-to-zero](https://github.com/mdwarishansari/DSA-Notebook/tree/master/1658-minimum-operations-to-reduce-x-to-zero) |
 | [1932-merge-bsts-to-create-single-bst](https://github.com/mdwarishansari/DSA-Notebook/tree/master/1932-merge-bsts-to-create-single-bst) |
+| [2115-find-all-possible-recipes-from-given-supplies](https://github.com/mdwarishansari/DSA-Notebook/tree/master/2115-find-all-possible-recipes-from-given-supplies) |
 | [2461-maximum-sum-of-distinct-subarrays-with-length-k](https://github.com/mdwarishansari/DSA-Notebook/tree/master/2461-maximum-sum-of-distinct-subarrays-with-length-k) |
 | [2747-count-zero-request-servers](https://github.com/mdwarishansari/DSA-Notebook/tree/master/2747-count-zero-request-servers) |
 | [2897-apply-operations-on-array-to-maximize-sum-of-squares](https://github.com/mdwarishansari/DSA-Notebook/tree/master/2897-apply-operations-on-array-to-maximize-sum-of-squares) |
@@ -514,6 +516,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [1520-maximum-number-of-non-overlapping-substrings](https://github.com/mdwarishansari/DSA-Notebook/tree/master/1520-maximum-number-of-non-overlapping-substrings) |
 | [1541-minimum-insertions-to-balance-a-parentheses-string](https://github.com/mdwarishansari/DSA-Notebook/tree/master/1541-minimum-insertions-to-balance-a-parentheses-string) |
 | [1544-make-the-string-great](https://github.com/mdwarishansari/DSA-Notebook/tree/master/1544-make-the-string-great) |
+| [2115-find-all-possible-recipes-from-given-supplies](https://github.com/mdwarishansari/DSA-Notebook/tree/master/2115-find-all-possible-recipes-from-given-supplies) |
 | [2124-check-if-all-as-appears-before-all-bs](https://github.com/mdwarishansari/DSA-Notebook/tree/master/2124-check-if-all-as-appears-before-all-bs) |
 | [2472-maximum-number-of-non-overlapping-palindrome-substrings](https://github.com/mdwarishansari/DSA-Notebook/tree/master/2472-maximum-number-of-non-overlapping-palindrome-substrings) |
 | [2696-minimum-string-length-after-removing-substrings](https://github.com/mdwarishansari/DSA-Notebook/tree/master/2696-minimum-string-length-after-removing-substrings) |
@@ -953,6 +956,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [1192-critical-connections-in-a-network](https://github.com/mdwarishansari/DSA-Notebook/tree/master/1192-critical-connections-in-a-network) |
 | [1203-sort-items-by-groups-respecting-dependencies](https://github.com/mdwarishansari/DSA-Notebook/tree/master/1203-sort-items-by-groups-respecting-dependencies) |
 | [2076-process-restricted-friend-requests](https://github.com/mdwarishansari/DSA-Notebook/tree/master/2076-process-restricted-friend-requests) |
+| [2115-find-all-possible-recipes-from-given-supplies](https://github.com/mdwarishansari/DSA-Notebook/tree/master/2115-find-all-possible-recipes-from-given-supplies) |
 | [2360-longest-cycle-in-a-graph](https://github.com/mdwarishansari/DSA-Notebook/tree/master/2360-longest-cycle-in-a-graph) |
 | [3970-shortest-path-with-at-most-k-consecutive-identical-characters](https://github.com/mdwarishansari/DSA-Notebook/tree/master/3970-shortest-path-with-at-most-k-consecutive-identical-characters) |
 ## Graph Coloring
@@ -969,6 +973,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0207-course-schedule](https://github.com/mdwarishansari/DSA-Notebook/tree/master/0207-course-schedule) |
 | [0210-course-schedule-ii](https://github.com/mdwarishansari/DSA-Notebook/tree/master/0210-course-schedule-ii) |
 | [1203-sort-items-by-groups-respecting-dependencies](https://github.com/mdwarishansari/DSA-Notebook/tree/master/1203-sort-items-by-groups-respecting-dependencies) |
+| [2115-find-all-possible-recipes-from-given-supplies](https://github.com/mdwarishansari/DSA-Notebook/tree/master/2115-find-all-possible-recipes-from-given-supplies) |
 | [2360-longest-cycle-in-a-graph](https://github.com/mdwarishansari/DSA-Notebook/tree/master/2360-longest-cycle-in-a-graph) |
 ## Directed Acyclic Graph
 |  |
@@ -976,6 +981,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0207-course-schedule](https://github.com/mdwarishansari/DSA-Notebook/tree/master/0207-course-schedule) |
 | [0797-all-paths-from-source-to-target](https://github.com/mdwarishansari/DSA-Notebook/tree/master/0797-all-paths-from-source-to-target) |
 | [1203-sort-items-by-groups-respecting-dependencies](https://github.com/mdwarishansari/DSA-Notebook/tree/master/1203-sort-items-by-groups-respecting-dependencies) |
+| [2115-find-all-possible-recipes-from-given-supplies](https://github.com/mdwarishansari/DSA-Notebook/tree/master/2115-find-all-possible-recipes-from-given-supplies) |
 ## Shortest Path
 |  |
 | ------- |
