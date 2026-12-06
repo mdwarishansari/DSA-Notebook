@@ -1,82 +1,75 @@
 class Solution {
+    // Class to implement Disjoint Set Union (Union-Find)
+    class DSU {
+        int[] parent;
+        int[] rank;
 
-    // parent[i] stores the parent of node i.
-    private int[] parent;
-
-    // rank[i] helps keep the tree balanced while merging.
-    private int[] rank;
-
-    public int[] findRedundantConnection(int[][] edges) {
-
-        int n = edges.length;
-
-        // Initialize DSU for nodes 1 to n.
-        parent = new int[n + 1];
-        rank = new int[n + 1];
-
-        // Initially, every node is its own parent.
-        for (int i = 1; i <= n; i++) {
-            parent[i] = i;
+        public DSU(int size) {
+            parent = new int[size];
+            rank = new int[size];
+            // Initialize each node as its own parent (self-loop)
+            for (int i = 0; i < size; i++) {
+                parent[i] = i;
+                rank[i] = 1; // Initial rank is 1
+            }
         }
 
-        // Process every edge in input order.
-        for (int[] edge : edges) {
+        // Find operation with Path Compression
+        public int find(int x) {
+            // If x is the root of its set, return x
+            if (parent[x] == x) {
+                return x;
+            }
+            // Path compression: point the node directly to its root
+            // This flattens the tree and speeds up future operations
+            return parent[x] = find(parent[x]);
+        }
 
+        // Union operation with Union by Rank
+        public boolean union(int x, int y) {
+            int rootX = find(x);
+            int rootY = find(y);
+
+            // If they have the same root, they are already connected.
+            // Adding an edge between them would create a cycle.
+            if (rootX == rootY) {
+                return false; 
+            }
+
+            // Attach the smaller rank tree under the larger rank tree
+            // to keep the overall tree depth minimal.
+            if (rank[rootX] > rank[rootY]) {
+                parent[rootY] = rootX;
+            } else if (rank[rootX] < rank[rootY]) {
+                parent[rootX] = rootY;
+            } else {
+                parent[rootY] = rootX;
+                rank[rootX]++;
+            }
+            return true;
+        }
+    }
+
+    public int[] findRedundantConnection(int[][] edges) {
+        // The graph has nodes labeled from 1 to n. 
+        // Since there are n edges, the number of nodes is also n.
+        // We create a DSU of size n + 1 to handle 1-based indexing easily.
+        int n = edges.length;
+        DSU dsu = new DSU(n + 1);
+
+        for (int[] edge : edges) {
             int u = edge[0];
             int v = edge[1];
 
-            // If both nodes already have the same root,
-            // they are already connected, so this edge creates a cycle.
-            if (find(u) == find(v)) {
+            // Try to union the two nodes.
+            // If union returns false, it means u and v are already connected,
+            // so this edge creates a cycle and is the redundant one.
+            if (!dsu.union(u, v)) {
                 return edge;
             }
-
-            // Otherwise, merge their two components.
-            union(u, v);
         }
 
-        // The problem guarantees that a redundant edge exists.
+        // Should not reach here given the problem constraints
         return new int[0];
-    }
-
-    // Finds the root/representative of a node.
-    // Path compression makes future find operations faster.
-    private int find(int node) {
-
-        if (parent[node] != node) {
-            parent[node] = find(parent[node]);
-        }
-
-        return parent[node];
-    }
-
-    // Combines the components containing u and v.
-    private void union(int u, int v) {
-
-        int rootU = find(u);
-        int rootV = find(v);
-
-        // Already connected.
-        if (rootU == rootV) {
-            return;
-        }
-
-        // Attach the smaller-rank tree under the larger-rank tree.
-        if (rank[rootU] < rank[rootV]) {
-
-            parent[rootU] = rootV;
-
-        } else if (rank[rootU] > rank[rootV]) {
-
-            parent[rootV] = rootU;
-
-        } else {
-
-            // Same rank: choose rootU as the new root.
-            parent[rootV] = rootU;
-
-            // Increase the rank because the tree height may increase.
-            rank[rootU]++;
-        }
     }
 }
