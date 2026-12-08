@@ -1,148 +1,91 @@
 import java.util.*;
 
 class Solution {
-
-    // ============================
-    // Disjoint Set (Union Find)
-    // ============================
-    class DisjointSet {
-
-        int[] parent;
-        int[] size;
-
-        public DisjointSet(int n) {
-            parent = new int[n];
-            size = new int[n];
-
-            for (int i = 0; i < n; i++) {
-                parent[i] = i; // every node is its own parent initially
-                size[i] = 1;   // size of every component is 1
-            }
-        }
-
-        // Find ultimate parent with path compression
-        public int findParent(int node) {
-
-            if (parent[node] == node) {
-                return node;
-            }
-
-            return parent[node] = findParent(parent[node]);
-        }
-
-        // Union by size
-        public void unionBySize(int u, int v) {
-
-            int ulpU = findParent(u);
-            int ulpV = findParent(v);
-
-            // already in same component
-            if (ulpU == ulpV) {
-                return;
-            }
-
-            // attach smaller component to larger component
-            if (size[ulpU] < size[ulpV]) {
-                parent[ulpU] = ulpV;
-                size[ulpV] += size[ulpU];
-            } else {
-                parent[ulpV] = ulpU;
-                size[ulpU] += size[ulpV];
-            }
-        }
-    }
+    // Instance variable for the parent array in Union-Find
+    private int[] parent;
 
     public List<List<String>> accountsMerge(List<List<String>> accounts) {
+        // Maps to track the name for each email and assign a unique ID
+        Map<String, String> emailToName = new HashMap<>();
+        Map<String, Integer> emailToId = new HashMap<>();
+        
+        // Initialize the parent array. 
+        // The maximum number of unique emails won't exceed 10 * 1000 = 10000 based on typical constraints.
+        parent = new int[10000];
+        // CRITICAL FIX: Initialize each node to be its own parent
+        for (int i = 0; i < parent.length; i++) {
+            parent[i] = i;
+        }
 
-        int n = accounts.size();
+        int idCounter = 0;
 
-        // Create DSU for all accounts
-        DisjointSet ds = new DisjointSet(n);
-
-        /*
-         * Stores:
-         * email -> account index
-         *
-         * Example:
-         * johnsmith@mail.com -> 0
-         */
-        Map<String, Integer> emailToAccount = new HashMap<>();
-
-        // =====================================
-        // Step 1: Connect accounts having
-        // common emails
-        // =====================================
-        for (int i = 0; i < n; i++) {
-
-            List<String> account = accounts.get(i);
-
-            // start from index 1 because index 0 is name
-            for (int j = 1; j < account.size(); j++) {
-
-                String email = account.get(j);
-
-                // first time seeing this email
-                if (!emailToAccount.containsKey(email)) {
-                    emailToAccount.put(email, i);
+        // Step 1 & 2: Build the mapping and perform Union operations
+        for (List<String> account : accounts) {
+            String name = account.get(0);
+            
+            // Iterate through emails starting from index 1
+            for (int i = 1; i < account.size(); i++) {
+                String email = account.get(i);
+                
+                // If we haven't seen this email before, assign it a new ID
+                if (!emailToId.containsKey(email)) {
+                    emailToId.put(email, idCounter++);
+                    emailToName.put(email, name);
                 }
-                // email already belongs to another account
-                else {
-                    int existingAccount = emailToAccount.get(email);
-
-                    // merge both account nodes
-                    ds.unionBySize(i, existingAccount);
+                
+                // Union the first email of this account with every other email in this account.
+                // This effectively connects all emails belonging to this account.
+                if (i > 1) {
+                    union(emailToId.get(account.get(1)), emailToId.get(email));
                 }
             }
         }
 
-        // =====================================
-        // Step 2: Collect emails according to
-        // their ultimate parent
-        // =====================================
-
-        List<String>[] mergedEmails = new ArrayList[n];
-
-        for (int i = 0; i < n; i++) {
-            mergedEmails[i] = new ArrayList<>();
+        // Step 3: Group emails by their root parent ID
+        Map<Integer, List<String>> idToEmails = new HashMap<>();
+        for (String email : emailToId.keySet()) {
+            int rootId = find(emailToId.get(email));
+            
+            // Put the email into the list corresponding to its root ID
+            idToEmails.putIfAbsent(rootId, new ArrayList<>());
+            idToEmails.get(rootId).add(email);
         }
 
-        for (Map.Entry<String, Integer> entry : emailToAccount.entrySet()) {
-
-            String email = entry.getKey();
-            int accountIndex = entry.getValue();
-
-            // find representative account
-            int parent = ds.findParent(accountIndex);
-
-            mergedEmails[parent].add(email);
-        }
-
-        // =====================================
-        // Step 3: Build final answer
-        // =====================================
+        // Step 4: Build the final result
         List<List<String>> result = new ArrayList<>();
-
-        for (int i = 0; i < n; i++) {
-
-            // skip empty groups
-            if (mergedEmails[i].size() == 0) {
-                continue;
-            }
-
-            // emails must be sorted
-            Collections.sort(mergedEmails[i]);
-
-            List<String> current = new ArrayList<>();
-
-            // add account name
-            current.add(accounts.get(i).get(0));
-
-            // add all sorted emails
-            current.addAll(mergedEmails[i]);
-
-            result.add(current);
+        for (List<String> emails : idToEmails.values()) {
+            // Sort the emails lexicographically
+            Collections.sort(emails);
+            
+            // Get the name using any email from the group (they all share the same name)
+            String name = emailToName.get(emails.get(0));
+            
+            List<String> mergedAccount = new ArrayList<>();
+            mergedAccount.add(name);
+            mergedAccount.addAll(emails);
+            
+            result.add(mergedAccount);
         }
 
         return result;
+    }
+
+    // --- Union-Find (DSU) Helper Methods ---
+    
+    private int find(int x) {
+        // Path compression: directly attach nodes to the root to speed up future finds
+        if (parent[x] != x) {
+            parent[x] = find(parent[x]); 
+        }
+        return parent[x];
+    }
+
+    private void union(int x, int y) {
+        int rootX = find(x);
+        int rootY = find(y);
+        // If they belong to different sets, merge them
+        if (rootX != rootY) {
+            parent[rootX] = rootY;
+        }
     }
 }
