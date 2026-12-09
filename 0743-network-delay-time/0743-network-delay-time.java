@@ -1,83 +1,66 @@
 import java.util.*;
 
 class Solution {
-
     public int networkDelayTime(int[][] times, int n, int k) {
-
-        // Adjacency List
-        ArrayList<int[]>[] adj = new ArrayList[n + 1];
-
-        for (int i = 1; i <= n; i++) {
-            adj[i] = new ArrayList<>();
+        // Step 1: Build the adjacency list
+        // Graph is 1-indexed, so we use n + 1
+        List<List<int[]>> graph = new ArrayList<>();
+        for (int i = 0; i <= n; i++) {
+            graph.add(new ArrayList<>());
         }
-
-        // Directed Graph
-        for (int[] edge : times) {
-
-            int u = edge[0];
-            int v = edge[1];
-            int w = edge[2];
-
-            adj[u].add(new int[]{v, w});
+        
+        for (int[] time : times) {
+            int u = time[0];
+            int v = time[1];
+            int w = time[2];
+            // u -> v with weight w
+            graph.get(u).add(new int[]{v, w});
         }
-
-        // Distance Array
+        
+        // Step 2: Dijkstra's Algorithm
+        // dist[i] stores the shortest time to reach node i
         int[] dist = new int[n + 1];
         Arrays.fill(dist, Integer.MAX_VALUE);
-
-        // Source node distance = 0
-        dist[k] = 0;
-
-        // Min Heap
-        // [node, distance]
-        PriorityQueue<int[]> pq =
-                new PriorityQueue<>((a, b) -> a[1] - b[1]);
-
+        dist[k] = 0; // Start node takes 0 time
+        
+        // Min-heap priority queue: [node, time]
+        PriorityQueue<int[]> pq = new PriorityQueue<>(Comparator.comparingInt(a -> a[1]));
         pq.offer(new int[]{k, 0});
-
+        
         while (!pq.isEmpty()) {
-
             int[] current = pq.poll();
-
-            int node = current[0];
-            int currDist = current[1];
-
-            // Ignore outdated entries
-            if (currDist > dist[node]) {
+            int u = current[0];
+            int currentTime = current[1];
+            
+            // Optimization: If we already found a shorter path to u, skip
+            if (currentTime > dist[u]) {
                 continue;
             }
-
-            // Visit neighbors
-            for (int[] neighbor : adj[node]) {
-
-                int nextNode = neighbor[0];
+            
+            // Explore neighbors
+            for (int[] neighbor : graph.get(u)) {
+                int v = neighbor[0];
                 int weight = neighbor[1];
-
-                // Relaxation
-                if (dist[node] + weight < dist[nextNode]) {
-
-                    dist[nextNode] = dist[node] + weight;
-
-                    pq.offer(
-                        new int[]{nextNode, dist[nextNode]}
-                    );
+                int newTime = currentTime + weight;
+                
+                // If a shorter path to v is found, update and push to queue
+                if (newTime < dist[v]) {
+                    dist[v] = newTime;
+                    pq.offer(new int[]{v, newTime});
                 }
             }
         }
-
+        
+        // Step 3: Find the maximum time among all nodes
         int maxTime = 0;
-
-        // Check all nodes
         for (int i = 1; i <= n; i++) {
-
-            // Unreachable node found
+            // If any node is unreachable, return -1
             if (dist[i] == Integer.MAX_VALUE) {
                 return -1;
             }
-
             maxTime = Math.max(maxTime, dist[i]);
         }
-
+        
         return maxTime;
     }
 }
