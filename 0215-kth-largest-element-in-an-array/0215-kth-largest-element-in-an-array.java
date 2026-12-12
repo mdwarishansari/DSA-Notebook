@@ -1,32 +1,24 @@
 import java.util.PriorityQueue;
 
 class Solution {
-
     public int findKthLargest(int[] nums, int k) {
-
-        // Min Heap
-        // The smallest element among the current k largest elements
-        // will always remain at the top.
+        // Initialize a Min-Heap to keep track of the k largest elements seen so far.
+        // The smallest element among these k will always be at the top (root) of the heap.
         PriorityQueue<Integer> minHeap = new PriorityQueue<>();
 
-        // Process every number in the array
+        // Iterate through the array
         for (int num : nums) {
-
-            // Add current number into the heap
+            // Add the current number to the heap
             minHeap.offer(num);
 
-            // If heap size becomes greater than k,
-            // remove the smallest element.
-            // This keeps only the k largest elements.
+            // If the heap size exceeds k, remove the smallest element.
+            // This ensures the heap only ever contains the k largest elements encountered so far.
             if (minHeap.size() > k) {
                 minHeap.poll();
             }
         }
 
-        // After processing all elements,
-        // the heap contains exactly the k largest elements.
-        // The smallest among them (heap top)
-        // is the kth largest element.
+        // After processing all numbers, the root of the min-heap is the kth largest element.
         return minHeap.peek();
     }
 }
