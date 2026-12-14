@@ -1,66 +1,41 @@
-import java.util.Collections;
 import java.util.PriorityQueue;
+import java.util.Collections;
 
 class MedianFinder {
-
-    // Max Heap
-    // Stores the smaller half of numbers
-    private PriorityQueue<Integer> maxHeap;
-
-    // Min Heap
-    // Stores the larger half of numbers
-    private PriorityQueue<Integer> minHeap;
+    // Max-heap to store the smaller half of the elements
+    private PriorityQueue<Integer> smallerHalf;
+    // Min-heap to store the larger half of the elements
+    private PriorityQueue<Integer> largerHalf;
 
     public MedianFinder() {
-
-        // Max Heap
-        maxHeap = new PriorityQueue<>(Collections.reverseOrder());
-
-        // Min Heap
-        minHeap = new PriorityQueue<>();
+        // Initialize max-heap using Collections.reverseOrder()
+        smallerHalf = new PriorityQueue<>(Collections.reverseOrder());
+        // Initialize min-heap (default behavior of PriorityQueue)
+        largerHalf = new PriorityQueue<>();
     }
-
-    // Add a new number
+    
     public void addNum(int num) {
-
-        // If Max Heap is empty
-        // OR current number belongs to smaller half
-        if (maxHeap.isEmpty() || num <= maxHeap.peek()) {
-
-            maxHeap.offer(num);
-
-        } else {
-
-            minHeap.offer(num);
-        }
-
-        // ---------------- Balance Heaps ----------------
-
-        // Max Heap should never have
-        // more than one extra element
-        if (maxHeap.size() > minHeap.size() + 1) {
-
-            minHeap.offer(maxHeap.poll());
-        }
-
-        // Min Heap became larger
-        else if (minHeap.size() > maxHeap.size()) {
-
-            maxHeap.offer(minHeap.poll());
+        // Step 1: Always add the new number to the max-heap first
+        smallerHalf.offer(num);
+        
+        // Step 2: Ensure the largest number in the smaller half is <= the smallest number in the larger half
+        largerHalf.offer(smallerHalf.poll());
+        
+        // Step 3: Balance the sizes. We maintain the invariant that smallerHalf can have at most 1 extra element
+        if (largerHalf.size() > smallerHalf.size()) {
+            smallerHalf.offer(largerHalf.poll());
         }
     }
-
-    // Return current median
+    
     public double findMedian() {
-
-        // Even number of elements
-        if (maxHeap.size() == minHeap.size()) {
-
-            return (maxHeap.peek() + minHeap.peek()) / 2.0;
+        // If sizes are unequal, the max-heap has exactly one extra element.
+        // So, the median is the top of the max-heap.
+        if (smallerHalf.size() > largerHalf.size()) {
+            return smallerHalf.peek();
         }
-
-        // Odd number of elements
-        return maxHeap.peek();
+        
+        // If sizes are equal, the median is the average of the two middle values.
+        return (smallerHalf.peek() + largerHalf.peek()) / 2.0;
     }
 }
 
