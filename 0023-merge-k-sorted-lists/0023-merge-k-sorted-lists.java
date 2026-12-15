@@ -8,81 +8,45 @@
  *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
  * }
  */
+
 import java.util.PriorityQueue;
 
 class Solution {
-
     public ListNode mergeKLists(ListNode[] lists) {
 
-        // Edge case:
-        // If there are no lists, return null.
-        if (lists == null || lists.length == 0) {
-            return null;
-        }
+        // Min heap: the node with the smallest value comes first.
+        PriorityQueue<ListNode> minHeap = new PriorityQueue<>(
+            (a, b) -> Integer.compare(a.val, b.val)
+        );
 
-        // ---------------- Step 1 ----------------
-        // Create a Min Heap.
-        // Compare nodes using their values.
-        PriorityQueue<ListNode> minHeap =
-                new PriorityQueue<>(
-                        (a, b) -> a.val - b.val
-                );
-
-        // ---------------- Step 2 ----------------
-        // Insert the first node of every list.
+        // Add the first node of each non-empty list.
         for (ListNode node : lists) {
-
-            // Ignore empty lists.
             if (node != null) {
                 minHeap.offer(node);
             }
         }
 
-        /*
-            Example
-
-            List1 : 1 -> 4 -> 5
-            List2 : 1 -> 3 -> 4
-            List3 : 2 -> 6
-
-            Heap
-
-            1
-            1
-            2
-        */
-
-
-        // ---------------- Step 3 ----------------
-        // Dummy node helps build the answer list easily.
-        ListNode dummy = new ListNode(-1);
-
-        // Tail always points to the last node
-        // of the merged list.
+        // Dummy node simplifies building the merged list.
+        ListNode dummy = new ListNode(0);
         ListNode tail = dummy;
 
-
-        // ---------------- Step 4 ----------------
-        // Process until heap becomes empty.
+        // Process nodes in ascending order.
         while (!minHeap.isEmpty()) {
 
-            // Smallest node among all lists.
+            // Extract the smallest available node.
             ListNode smallest = minHeap.poll();
 
-            // Attach it to answer.
+            // Append it to the merged linked list.
             tail.next = smallest;
+            tail = smallest;
 
-            // Move tail forward.
-            tail = tail.next;
-
-            // If this node has a next node,
-            // push it into the heap.
+            // Add the next node from the same list, if present.
             if (smallest.next != null) {
                 minHeap.offer(smallest.next);
             }
         }
 
-        // Return merged list.
+        // The actual result starts after the dummy node.
         return dummy.next;
     }
 }
