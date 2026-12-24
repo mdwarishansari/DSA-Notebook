@@ -1,76 +1,43 @@
+
+import java.util.*;
+
 class Solution {
-
-    // Stores all the permutations
-    List<List<Integer>> result = new ArrayList<>();
-
-    // Stores the current permutation being built
-    List<Integer> temp = new ArrayList<>();
-
-    // Keeps track of which indices have already been used
-    boolean[] used;
-
     public List<List<Integer>> permute(int[] nums) {
 
-        // Create used array of same size as nums
-        // Initially every value is false
-        used = new boolean[nums.length];
+        List<List<Integer>> ans = new ArrayList<>();
 
-        // Start recursion
-        solve(nums);
+        // Track elements already used
+        boolean[] used = new boolean[nums.length];
 
-        return result;
+        // Start generating permutations
+        backtrack(nums, used, new ArrayList<>(), ans);
+
+        return ans;
     }
 
-    private void solve(int[] nums) {
+    void backtrack(int[] nums, boolean[] used,
+                   List<Integer> temp, List<List<Integer>> ans) {
 
-        // ==========================
-        // BASE CASE
-        // ==========================
-        // If current permutation contains all numbers,
-        // store it into answer.
+        // If all elements are selected, save the permutation
         if (temp.size() == nums.length) {
-
-            // Make a copy because temp will change later
-            result.add(new ArrayList<>(temp));
-
+            ans.add(new ArrayList<>(temp));
             return;
         }
 
-        // ==========================
-        // TRY EVERY NUMBER
-        // ==========================
+        // Try every unused element
         for (int i = 0; i < nums.length; i++) {
 
-            // If current number is already used,
-            // skip it.
-            if (used[i]) {
-                continue;
-            }
+            if (used[i]) continue;
 
-            // ==========================
-            // CHOOSE
-            // ==========================
-
-            // Put current number into permutation
+            // Choose the current element
+            used[i] = true;
             temp.add(nums[i]);
 
-            // Mark as used
-            used[i] = true;
+            // Generate the remaining permutations
+            backtrack(nums, used, temp, ans);
 
-            // ==========================
-            // EXPLORE
-            // ==========================
-
-            solve(nums);
-
-            // ==========================
-            // BACKTRACK (UNDO)
-            // ==========================
-
-            // Remove last inserted number
+            // Backtrack: undo the previous choice
             temp.remove(temp.size() - 1);
-
-            // Make it available again
             used[i] = false;
         }
     }
