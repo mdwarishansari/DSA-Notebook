@@ -595,6 +595,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0189-rotate-array](https://github.com/mdwarishansari/DSA-Notebook/tree/master/0189-rotate-array) |
 | [0227-basic-calculator-ii](https://github.com/mdwarishansari/DSA-Notebook/tree/master/0227-basic-calculator-ii) |
 | [0231-power-of-two](https://github.com/mdwarishansari/DSA-Notebook/tree/master/0231-power-of-two) |
+| [0319-bulb-switcher](https://github.com/mdwarishansari/DSA-Notebook/tree/master/0319-bulb-switcher) |
 | [0445-add-two-numbers-ii](https://github.com/mdwarishansari/DSA-Notebook/tree/master/0445-add-two-numbers-ii) |
 | [0462-minimum-moves-to-equal-array-elements-ii](https://github.com/mdwarishansari/DSA-Notebook/tree/master/0462-minimum-moves-to-equal-array-elements-ii) |
 | [0509-fibonacci-number](https://github.com/mdwarishansari/DSA-Notebook/tree/master/0509-fibonacci-number) |
@@ -1258,4 +1259,8 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 |  |
 | ------- |
 | [1334-find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance](https://github.com/mdwarishansari/DSA-Notebook/tree/master/1334-find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance) |
+## Brainteaser
+|  |
+| ------- |
+| [0319-bulb-switcher](https://github.com/mdwarishansari/DSA-Notebook/tree/master/0319-bulb-switcher) |
 <!---LeetCode Topics End-->
